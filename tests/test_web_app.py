@@ -15,8 +15,11 @@ class TestDashboardData(unittest.TestCase):
         self.assertLessEqual(
             dashboard["total_water_mm"], dashboard["daily_water_limit_mm"])
         self.assertGreaterEqual(dashboard["remaining_water_mm"], 0)
+        self.assertEqual(dashboard["average_temperature_c"], 31.6)
+        self.assertEqual(dashboard["total_rainfall_mm"], 14.0)
         self.assertEqual(dashboard["route"]["coordinates"][0], (0, 0))
         self.assertEqual(dashboard["route"]["coordinates"][-1], (4, 4))
+        self.assertIn((0, 2), dashboard["route"]["blocked_cells"])
         self.assertEqual(dashboard["mode"], "sample_simulation")
 
 

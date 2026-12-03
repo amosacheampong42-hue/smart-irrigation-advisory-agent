@@ -50,10 +50,19 @@ def build_dashboard_data():
         "daily_water_limit_mm": 20.0,
         "total_water_mm": sum(field["water_mm"] for field in fields),
         "remaining_water_mm": fields[-1]["remaining_water_mm"],
+        "average_temperature_c": sum(
+            field["temperature_c"] for field in fields) / len(fields),
+        "total_rainfall_mm": sum(field["rainfall_mm"] for field in fields),
         "fields": fields,
         "route": {
             "coordinates": route,
             "nodes_expanded": expanded,
+            "blocked_cells": [
+                (row, column)
+                for row, values in enumerate(FARM_GRID)
+                for column, value in enumerate(values)
+                if value
+            ],
         },
     }
 
