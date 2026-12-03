@@ -1,92 +1,109 @@
+
 # Smart Irrigation Advisory Agent
 
-This repository implements the complete Week 1–7 project.
+This repository implements the complete Week 1–7 Smart Irrigation Advisory Agent project using Python, NumPy, artificial intelligence, search algorithms, fuzzy logic, and machine learning.
 
-## Components
-- Week 1: NumPy farm representation, DIKW example, soil-water simulation and loop/vector timing.
-- Week 2: PEAS specification and observe-think-act agent loop.
-- Week 3: A* and uniform-cost search for field inspection routing.
-- Week 4: Mamdani fuzzy controller with rainfall and moisture guardrails.
-- Week 5: NumPy linear and logistic regression preprocessing and classification.
-- Week 6: NumPy perceptron and backpropagation-trained MLP with gradient checking.
-- Week 7: Integrated agent, fixed-seed train/test evaluation and baseline comparison.
+## Project Components
 
-## Demonstration
-```bash
-python main.py
-```
-
-## Browser dashboard
-Start the browser dashboard from the project folder:
-
-```bash
-python web_app.py
-```
-
-Open `http://localhost:8000` on the computer running the app. To view it on a
-phone, connect the phone to the same Wi-Fi, find the computer's IPv4 address
-with `ipconfig`, and open `http://<computer-local-IP>:8000` on the phone.
-If Windows Firewall prompts you, allow Python only on a trusted private
-network. The dashboard displays the built-in sample simulation data; it does
-not connect to real sensors or control irrigation equipment.
-
-## Tests
-```bash
-python -m unittest discover -s tests -v
-```
-
-## Models and assumptions
-The data and soil-water formulas are deliberately simplified educational simulations.
-The project does not use real weather records or replace agronomic advice.
-Rainfall efficiency is 80%, daily loss is `0.20 + 0.03 * max(temperature - 20, 0)`,
-and irrigation is capped by a configurable 20 mm daily field allocation.
+- **Week 1:** NumPy farm representation, DIKW example, soil-water simulation, and loop/vector timing.
+- **Week 2:** PEAS specification and observe-think-act agent loop.
+- **Week 3:** A* and Uniform Cost Search for field inspection routing.
+- **Week 4:** Mamdani fuzzy controller with rainfall and soil-moisture guardrails.
+- **Week 5:** NumPy linear and logistic regression preprocessing and classification.
+- **Week 6:** NumPy perceptron and backpropagation-trained MLP with gradient checking.
+- **Week 7:** Integrated agent, fixed-seed train/test evaluation, and baseline comparison.
 
 ## Requirements
+
 - Python 3
-- VS Code
+- VS Code (recommended)
 - Python extension for VS Code
 - NumPy
 
-## Setup
-Open this folder in VS Code. Open Terminal > New Terminal and run:
+## Installation and Setup
+
+Clone or download the repository and open the project folder in VS Code.
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment:
+Activate it on Windows Command Prompt:
 
-Windows PowerShell:
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Windows Command Prompt:
 ```bat
 .venv\Scripts\activate.bat
 ```
 
-Install NumPy:
+Or on Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install the required packages:
+
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Run the Week 1 demonstration
+## Running the Project
+
+Run the main demonstration:
+
 ```bash
 python main.py
 ```
 
-## Run the loop-versus-vector timing experiment
+Run the browser dashboard:
+
+```bash
+python web_app.py
+```
+
+Open the following address in your browser:
+
+```text
+http://localhost:8000
+```
+
+To access the dashboard from a phone on the same Wi-Fi network, find your computer's IPv4 address using `ipconfig` and open:
+
+```text
+http://<computer-local-IP>:8000
+```
+
+The dashboard displays built-in sample simulation data. It does not connect to real sensors or control irrigation equipment.
+
+## Running the Tests
+
+Run all project tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Week 1 Experiments
+
+Run the loop-versus-vector timing experiment:
+
 ```bash
 python -m src.timing_comparison
 ```
 
-## Week 1 learning outcomes
-- Represent farm measurements in a NumPy array.
-- Explain the DIKW hierarchy using the irrigation domain.
-- Perform numerical calculations with vectorised NumPy.
-- Compare a Python loop with vectorised NumPy.
-- Run a basic one-day soil-water simulation.
+## Models and Assumptions
 
-## Important modelling note
-The rainfall efficiency and water-loss formula in this starter project are simplified assumptions for a classroom simulation. They are not validated irrigation recommendations for real farms. The assumptions must be documented and discussed in the final report.
+The farm data and soil-water formulas are simplified educational simulations.
+
+The model uses the following assumptions:
+
+- Rainfall efficiency: 80%.
+- Daily water loss: `0.20 + 0.03 * max(temperature - 20, 0)`.
+- Daily irrigation is capped by a configurable 20 mm field allocation.
+
+These assumptions are for classroom simulation and are not validated irrigation recommendations for real farms. The system does not replace professional agronomic advice.
+
+## Project Objective
+
+The Smart Irrigation Advisory Agent demonstrates how artificial intelligence and machine learning techniques can support irrigation decisions through farm data representation, intelligent agents, search algorithms, fuzzy logic, regression, perceptrons, and neural networks.
