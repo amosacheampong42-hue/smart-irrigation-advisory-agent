@@ -1,0 +1,3 @@
+Sample synthetic data only.
+Columns: soil moisture percentage, temperature in degrees Celsius, rainfall in millimetres.
+The five rows represent Fields A to E. Values are illustrative and are not measured farm data.

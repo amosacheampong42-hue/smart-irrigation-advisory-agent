@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a24">
+  <title>Fieldwise | Irrigation dashboard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172d28;
+      --muted: #71817b;
+      --line: #e4eae5;
+      --paper: #f5f7f3;
+      --green: #237a52;
+      --green-dark: #102a24;
+      --lime: #d7ed9f;
+      --amber: #be761e;
+      --red: #b94d42;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 28px 24px 48px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 32px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
+    .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--green-dark); color: var(--lime); font-size: 20px; }
+    .brand small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 550; letter-spacing: .08em; text-transform: uppercase; }
+    .connection { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4b9d65; box-shadow: 0 0 0 4px #e1efe2; }
+    .hero { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 8px 0 7px; font-size: clamp(29px, 5vw, 43px); letter-spacing: -.055em; line-height: 1.05; }
+    .subheading { margin: 0; color: var(--muted); font-size: 14px; }
+    .updated { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .notice { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; padding: 14px 16px; border: 1px solid #e8dfc7; border-radius: 12px; background: #fbf7eb; color: #705d34; font-size: 12px; line-height: 1.55; }
+    .notice strong { color: #59451d; }
+    .notice-icon { font-size: 16px; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+    .metric, .panel, .field-card { border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+    .metric { padding: 19px 20px; }
+    .metric-label { color: var(--muted); font-size: 12px; }
+    .metric-value { display: flex; align-items: baseline; gap: 7px; margin-top: 9px; font-size: 29px; font-weight: 760; letter-spacing: -.05em; }
+    .metric-value span { color: var(--muted); font-size: 13px; font-weight: 550; letter-spacing: 0; }
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 28px 0 13px; }
+    h2 { margin: 0; font-size: 17px; letter-spacing: -.025em; }
+    .section-heading span { color: var(--muted); font-size: 12px; }
+    .fields { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .field-card { min-width: 0; padding: 16px 15px; }
+    .field-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 720; }
+    .status { padding: 5px 7px; border-radius: 99px; background: #edf4ed; color: #39744c; font-size: 9px; font-weight: 750; white-space: nowrap; }
+    .status.water { background: #eaf3ed; color: #277148; }
+    .status.rain { background: #edf1f8; color: #557097; }
+    .status.ok { background: #f0f2ed; color: #69766c; }
+    .moisture { margin-top: 17px; font-size: 26px; font-weight: 760; letter-spacing: -.05em; }
+    .moisture small { color: var(--muted); font-size: 12px; font-weight: 550; letter-spacing: 0; }
+    .bar { height: 6px; margin: 10px 0 15px; overflow: hidden; border-radius: 20px; background: #edf0ec; }
+    .bar-fill { height: 100%; border-radius: inherit; background: #76a878; }
+    .readings { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 6px; }
+    .reading-label { color: var(--muted); font-size: 10px; }
+    .reading-value { margin-top: 3px; font-size: 12px; font-weight: 680; }
+    .recommendation { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .recommendation-label { color: var(--muted); font-size: 10px; }
+    .recommendation-value { margin-top: 4px; color: var(--green); font-size: 16px; font-weight: 760; }
+    .lower { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 24px; }
+    .panel { padding: 19px 20px; }
+    .panel-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 17px; }
+    .tag { padding: 5px 8px; border-radius: 99px; background: #f0f4eb; color: #60704c; font-size: 10px; font-weight: 700; }
+    .route { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: var(--green); }
+    .route-point { display: grid; place-items: center; min-width: 36px; height: 31px; padding: 0 7px; border: 1px solid #dfe9df; border-radius: 7px; background: #f6faf5; font-size: 10px; font-weight: 700; }
+    .route-arrow { color: #a7b3a7; font-size: 12px; }
+    .route-note { margin-top: 14px; color: var(--muted); font-size: 11px; }
+    .allocation-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 13px; font-size: 12px; }
+    .allocation-row span:first-child { color: var(--muted); }
+    .allocation-row strong { font-weight: 700; }
+    .allocation-bar { height: 8px; margin-top: 12px; overflow: hidden; border-radius: 99px; background: #edf0ec; }
+    .allocation-fill { height: 100%; border-radius: inherit; background: var(--green); }
+    footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; color: var(--muted); font-size: 10px; }
+    .error { display: none; margin-bottom: 16px; padding: 12px 14px; border-radius: 10px; background: #fbebea; color: #8c3730; font-size: 12px; }
+    @media (max-width: 900px) { .fields { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 620px) {
+      .shell { padding: 19px 15px 32px; }
+      header { margin-bottom: 25px; }
+      .connection { font-size: 0; }
+      .hero { display: block; }
+      .updated { display: block; margin-top: 13px; }
+      .metrics { gap: 8px; }
+      .metric { padding: 14px 12px; }
+      .metric-label { font-size: 10px; }
+      .metric-value { font-size: 23px; }
+      .fields { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .field-card { padding: 13px 12px; }
+      .lower { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 360px) {
+      .fields { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✳</div>
+        <div>Fieldwise<small>Smart irrigation</small></div>
+      </div>
+      <div class="connection"><span class="dot" aria-hidden="true"></span>Dashboard connected</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Farm overview</div>
+        <h1>Good day for a field check.</h1>
+        <p class="subheading">Your irrigation recommendations at a glance.</p>
+      </div>
+      <div class="updated" id="updated">Loading dashboard…</div>
+    </section>
+
+    <div class="notice">
+      <span class="notice-icon" aria-hidden="true">ⓘ</span>
+      <div><strong>Simulation data:</strong> This dashboard uses the project's built-in sample readings. It is not connected to physical sensors or irrigation equipment.</div>
+    </div>
+    <div class="error" id="error" role="alert"></div>
+
+    <section class="metrics" aria-label="Farm summary">
+      <article class="metric">
+        <div class="metric-label">Fields monitored</div>
+        <div class="metric-value" id="field-count">—</div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">Recommended irrigation</div>
+        <div class="metric-value"><span id="water-total">—</span><span>mm total</span></div>
+      </article>
+      <article class="metric">
+        <div class="metric-label">Daily water remaining</div>
+        <div class="metric-value"><span id="water-remaining">—</span><span>mm</span></div>
+      </article>
+    </section>
+
+    <section aria-labelledby="fields-heading">
+      <div class="section-heading">
+        <h2 id="fields-heading">Field conditions</h2>
+        <span>Current sample readings</span>
+      </div>
+      <div class="fields" id="fields"></div>
+    </section>
+
+    <section class="lower" aria-label="Route and water allocation">
+      <article class="panel">
+        <div class="panel-title"><h2>Inspection route</h2><span class="tag">A* search</span></div>
+        <div class="route" id="route"></div>
+        <div class="route-note" id="route-note"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-title"><h2>Daily water allocation</h2><span class="tag">Per simulation</span></div>
+        <div class="allocation-row"><span>Recommended</span><strong id="allocation-used">—</strong></div>
+        <div class="allocation-bar" aria-label="Water allocation used"><div class="allocation-fill" id="allocation-fill"></div></div>
+        <div class="allocation-row"><span>Daily limit</span><strong id="allocation-limit">—</strong></div>
+      </article>
+    </section>
+
+    <footer>
+      <span>Educational simulation only — verify field conditions before acting.</span>
+      <span>Refreshes automatically every 10 seconds</span>
+    </footer>
+  </main>
+  <script>
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+
+    function fieldStatus(field) {
+      if (field.water_mm > 0) return { text: "IRRIGATE", className: "water" };
+      if (field.guardrail === "rainfall") return { text: "RAIN DELAY", className: "rain" };
+      return { text: "NO WATER", className: "ok" };
+    }
+
+    function render(data) {
+      document.getElementById("error").style.display = "none";
+      document.getElementById("field-count").textContent = data.fields.length;
+      document.getElementById("water-total").textContent = data.total_water_mm.toFixed(1);
+      document.getElementById("water-remaining").textContent = data.remaining_water_mm.toFixed(1);
+      document.getElementById("updated").textContent =
+        "Updated " + new Date(data.updated_at).toLocaleTimeString();
+
+      document.getElementById("fields").innerHTML = data.fields.map((field) => {
+        const status = fieldStatus(field);
+        const decision = field.water_mm > 0
+          ? field.rule_decision
+          : (field.guardrail === "rainfall" ? "Wait and monitor" : "No irrigation needed");
+        return `<article class="field-card">
+          <div class="field-title"><span>${escapeHtml(field.name)}</span><span class="status ${status.className}">${status.text}</span></div>
+          <div class="moisture">${field.moisture_pct.toFixed(0)}<small>% moisture</small></div>
+          <div class="bar" aria-label="Soil moisture ${field.moisture_pct.toFixed(0)} percent"><div class="bar-fill" style="width:${field.moisture_pct}%"></div></div>
+          <div class="readings">
+            <div><div class="reading-label">Temperature</div><div class="reading-value">${field.temperature_c.toFixed(1)} °C</div></div>
+            <div><div class="reading-label">Rainfall</div><div class="reading-value">${field.rainfall_mm.toFixed(1)} mm</div></div>
+          </div>
+          <div class="recommendation"><div class="recommendation-label">${escapeHtml(decision)}</div><div class="recommendation-value">${field.water_mm.toFixed(1)} mm water</div></div>
+        </article>`;
+      }).join("");
+
+      document.getElementById("route").innerHTML = data.route.coordinates.map((point, index) =>
+        `${index ? '<span class="route-arrow" aria-hidden="true">→</span>' : ""}
+         <span class="route-point">(${point[0]}, ${point[1]})</span>`
+      ).join("");
+      document.getElementById("route-note").textContent =
+        `${data.route.coordinates.length} grid points · ${data.route.nodes_expanded} nodes explored`;
+
+      document.getElementById("allocation-used").textContent = `${data.total_water_mm.toFixed(1)} mm used`;
+      document.getElementById("allocation-limit").textContent = `${data.daily_water_limit_mm.toFixed(1)} mm`;
+      const percentage = Math.min(100, data.total_water_mm / data.daily_water_limit_mm * 100);
+      document.getElementById("allocation-fill").style.width = `${percentage}%`;
+    }
+
+    async function refresh() {
+      try {
+        const response = await fetch("/api/dashboard", { cache: "no-store" });
+        if (!response.ok) throw new Error(`Dashboard request failed (${response.status}).`);
+        render(await response.json());
+      } catch (error) {
+        const message = document.getElementById("error");
+        message.textContent = `Could not load dashboard data: ${error.message}`;
+        message.style.display = "block";
+      }
+    }
+
+    refresh();
+    window.setInterval(refresh, 10000);
+  </script>
+</body>
+</html>
